@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>WEATHER<span class="accent">PULSE</span></h1>
+            </div>
+            <div class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <span class="search-icon">🔍</span>
+                </button>
+                <button id="locationBtn" class="location-btn" title="Use my location">
+                    <span class="location-icon">📍</span>
+                </button>
+            </div>
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="current">Current</button>
+            <button class="tab" data-tab="hourly">Hourly</button>
+            <button class="tab" data-tab="forecast">5-Day Forecast</button>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Current Weather -->
+            <div id="currentWeather" class="tab-content active">
+                <div class="weather-main">
+                    <div class="location-info">
+                        <h2 id="cityName" class="city-name"></h2>
+                        <p id="dateTime" class="date-time"></p>
+                    </div>
+                    
+                    <div class="temp-display">
+                        <img id="weatherIcon" class="weather-icon-main" src="" alt="">
+                        <div class="temp-info">
+                            <div id="temperature" class="temperature"></div>
+                            <div id="feelsLike" class="feels-like"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="description" class="weather-description"></div>
+                    
+                    <div class="weather-details-grid">
+                        <div class="detail-card">
+                            <span class="detail-icon">💨</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Speed</span>
+                                <span id="wind" class="detail-value"></span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="detail-icon">💧</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span id="humidity" class="detail-value"></span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="detail-icon">🌡️</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Pressure</span>
+                                <span id="pressure" class="detail-value"></span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="detail-icon">👁️</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Visibility</span>
+                                <span id="visibility" class="detail-value"></span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="detail-icon">🌅</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Sunrise</span>
+                                <span id="sunrise" class="detail-value"></span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="detail-icon">🌇</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Sunset</span>
+                                <span id="sunset" class="detail-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div id="hourlyForecast" class="tab-content">
+                <div id="hourlyContainer" class="hourly-container"></div>
+            </div>
+
+            <!-- 5-Day Forecast -->
+            <div id="forecast" class="tab-content">
+                <div id="forecastContainer" class="forecast-container"></div>
+            </div>
+        </div>
+
+        <div class="recent-searches">
+            <h3>Recent Searches</h3>
+            <div id="recentList" class="recent-list"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="loader" class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
